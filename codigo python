@@ -1,0 +1,30 @@
+# Problema 3 - Reabastecimiento de inventario
+# Fase 5 - Evaluación Final POA - Fundamentos de Programación (213022)
+# Formato: [Código, Nombre, Stock actual, Stock mínimo requerido]
+# Matriz de inventario (5 artículos)
+inventario = [
+    ["A001", "Teclado", 10, 15],
+    ["A002", "Mouse", 25, 20],
+    ["A003", "Monitor", 4, 8],
+    ["A004", "Cable HDMI", 12, 12],
+    ["A005", "Impresora", 2, 5],
+]
+ 
+# Módulo: calcula la cantidad exacta a pedir de un artículo
+def calcular_cantidad_a_pedir(stock_actual, stock_minimo):
+    """Retorna stock_minimo - stock_actual si hay faltante; si no, 0."""
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    return 0
+ 
+# Módulo: recorre la matriz y muestra la lista de pedidos
+def mostrar_pedidos(matriz):
+    print("Lista de artículos a solicitar")
+    print("-" * 40)
+    for fila in matriz:
+        nombre = fila[1]
+        cantidad = calcular_cantidad_a_pedir(fila[2], fila[3])
+        print(f"{nombre}: {cantidad} unidades")
+ 
+# Programa principal
+mostrar_pedidos(inventario)
